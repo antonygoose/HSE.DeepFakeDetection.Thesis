@@ -1,0 +1,41 @@
+---
+experiment:
+  name: pred_ffpp_c23_xception_v1
+  entrypoint: "python predict.py"
+  seed: 42
+
+data:
+  dataset: faceforensicspp
+  compression: c23
+  data_root: "/data"
+  raw_root: "/data/raw/ffpp"
+  frame_root: "/data/processed/ffpp_c23_frames"
+  face_root: "/data/processed/ffpp_c23_faces_xception299"
+  manifest_root: "/data/manifests"
+  output_prefix: ffpp_c23
+  preprocessing_profile: dlib_xception299
+  clip_length: 16
+  image_size: 299
+  normalization:
+    mean: [0.5, 0.5, 0.5]
+    std: [0.5, 0.5, 0.5]
+
+model:
+  type: reference_xception
+  backbone: xception
+  pretrained: true
+  reference_repo: "/data/reference/Deepfake-Detection"
+  visual_checkpoint: "/data/checkpoints/FF++_c23.pth"
+  num_classes: 2
+
+inference:
+  batch_size: 64
+  num_workers: 4
+  amp: true
+  device: cuda
+
+wandb:
+  project: hse-deepfake-recognition
+
+output:
+  run_root: "/data/runs"

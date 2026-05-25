@@ -1,0 +1,16 @@
+torch
+torchvision
+timm
+opencv-python
+dlib
+numpy
+pandas
+scikit-learn
+matplotlib
+seaborn
+tqdm
+py-feat
+wandb
+Pillow
+PyYAML
+gdown

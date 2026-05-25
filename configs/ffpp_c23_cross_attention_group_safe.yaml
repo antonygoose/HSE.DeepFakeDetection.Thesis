@@ -1,0 +1,49 @@
+---
+experiment:
+  name: ffpp_c23_cross_attention_group_safe
+  entrypoint: "python train_cross_attention.py"
+  seed: 42
+
+data:
+  dataset: faceforensicspp
+  compression: c23
+  manifest_root: "/data/manifests/group_safe"
+  train_manifest: "/data/manifests/group_safe/ffpp_c23_group_safe_train.csv"
+  val_manifest: "/data/manifests/group_safe/ffpp_c23_group_safe_val.csv"
+  test_manifest: "/data/manifests/group_safe/ffpp_c23_group_safe_test.csv"
+  output_prefix: "ffpp_c23_group_safe"
+  clip_length: 16
+  image_size: 299
+  au_feature_key: au_model_input
+  num_au_features: 34
+  normalization:
+    mean: [0.5, 0.5, 0.5]
+    std: [0.5, 0.5, 0.5]
+
+model:
+  type: embedding_au_cross_attention
+  baseline_cnn_run_dir: "/data/runs/ffpp_c23_xception_visual_group_safe_c6e6c06_20260524_220402"
+  baseline_checkpoint: "/data/runs/ffpp_c23_xception_visual_group_safe_c6e6c06_20260524_220402/best.pt"
+  visual_backbone: xception
+  visual_dim: 2048
+  au_dim: 34
+  model_dim: 128
+  attention_heads: 4
+  dropout: 0.2
+  num_classes: 2
+  use_cnn_logit_residual: true
+
+training:
+  batch_size: 512
+  epochs: 12
+  early_stopping_patience: 3
+  learning_rate: 0.0005
+  weight_decay: 0.0001
+  num_workers: 4
+  amp: true
+  weighted_sampler: false
+  selection_metric: val_video_auc
+  selection_tie_breaker: val_video_balanced_accuracy
+
+output:
+  run_root: "/data/runs"

@@ -1,0 +1,35 @@
+---
+experiment:
+  name: ffpp_c23_au_only
+  seed: 42
+
+data:
+  dataset: faceforensicspp
+  compression: c23
+  data_root: "/data"
+  frame_root: "/data/processed/ffpp_c23_frames"
+  au_root: "/data/au/ffpp_c23"
+  manifest_root: "/data/manifests"
+  preprocessing_profile: dlib_xception299
+  clip_length: 16
+  use_delta_au: true
+
+model:
+  type: au_only
+  encoder: tcn
+  num_aus: 34
+  hidden_dim: 128
+  num_layers: 2
+  dropout: 0.2
+  num_classes: 2
+
+training:
+  batch_size: 64
+  epochs: 30
+  optimizer: adamw
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  early_stopping_metric: val_auc
+
+output:
+  run_root: "/data/runs"

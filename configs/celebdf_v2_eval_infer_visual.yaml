@@ -1,0 +1,42 @@
+---
+experiment:
+  name: pred_celebdf_v2_eval_xception
+  entrypoint: "python predict.py"
+  seed: 42
+
+data:
+  dataset: celebdf_v2_eval
+  compression: raw
+  data_root: "/data"
+  raw_root: "/data/raw/celebdf_v2_eval"
+  frame_root: "/data/processed/celebdf_v2_eval_frames"
+  face_root: "/data/processed/celebdf_v2_eval_faces_xception299"
+  manifest_root: "/data/manifests"
+  output_prefix: celebdf_v2_eval
+  test_manifest: "/data/manifests/celebdf_v2_eval_test.csv"
+  preprocessing_profile: dlib_xception299
+  clip_length: 16
+  image_size: 299
+  normalization:
+    mean: [0.5, 0.5, 0.5]
+    std: [0.5, 0.5, 0.5]
+
+model:
+  type: reference_xception
+  backbone: xception
+  pretrained: true
+  reference_repo: "/data/reference/Deepfake-Detection"
+  visual_checkpoint: "/data/checkpoints/FF++_c23.pth"
+  num_classes: 2
+
+inference:
+  batch_size: 64
+  num_workers: 4
+  amp: true
+  device: cuda
+
+wandb:
+  project: hse-deepfake-recognition
+
+output:
+  run_root: "/data/runs"

@@ -1,0 +1,43 @@
+---
+experiment:
+  name: ffpp_c23_late_fusion
+  seed: 42
+
+data:
+  dataset: faceforensicspp
+  compression: c23
+  data_root: "/data"
+  frame_root: "/data/processed/ffpp_c23_frames"
+  face_root: "/data/processed/ffpp_c23_faces_xception299"
+  au_root: "/data/au/ffpp_c23"
+  manifest_root: "/data/manifests"
+  preprocessing_profile: dlib_xception299
+  clip_length: 16
+  image_size: 299
+  normalization:
+    mean: [0.5, 0.5, 0.5]
+    std: [0.5, 0.5, 0.5]
+  use_delta_au: true
+
+model:
+  type: late_fusion
+  visual_backbone: xception
+  visual_checkpoint: "/data/checkpoints/FF++_c23.pth"
+  freeze_visual_backbone: true
+  au_encoder: tcn
+  num_aus: 34
+  hidden_dim: 128
+  fusion_dim: 256
+  num_classes: 2
+
+training:
+  batch_size: 16
+  epochs: 20
+  optimizer: adamw
+  visual_learning_rate: 0.00001
+  fusion_learning_rate: 0.0005
+  weight_decay: 0.0001
+  early_stopping_metric: val_auc
+
+output:
+  run_root: "/data/runs"

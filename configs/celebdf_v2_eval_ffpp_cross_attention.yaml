@@ -1,0 +1,44 @@
+---
+experiment:
+  name: celebdf_v2_eval_ffpp_cross_attention
+  entrypoint: "python eval_celebdf_v2_cross_attention.py"
+  seed: 42
+
+data:
+  dataset: celebdf_v2_eval
+  compression: raw
+  manifest_root: "/data/manifests"
+  output_prefix: celebdf_v2_eval
+  test_manifest: "/data/manifests/celebdf_v2_eval_test.csv"
+  clip_length: 16
+  image_size: 299
+  au_feature_key: au_model_input
+  num_au_features: 34
+  normalization:
+    mean: [0.5, 0.5, 0.5]
+    std: [0.5, 0.5, 0.5]
+
+model:
+  type: embedding_au_cross_attention
+  baseline_cnn_run_dir: "/data/runs/ffpp_c23_xception_visual_group_safe_c6e6c06_20260524_220402"
+  baseline_checkpoint: "/data/runs/ffpp_c23_xception_visual_group_safe_c6e6c06_20260524_220402/best.pt"
+  cross_attention_run_dir: "/data/runs/ffpp_c23_cnn_au_cross_attention_group_safe_20260525_011300"
+  cross_attention_checkpoint: "/data/runs/ffpp_c23_cnn_au_cross_attention_group_safe_20260525_011300/best.pt"
+  visual_embeddings: "/data/runs/celebdf_v2_eval_ffpp_visual_baseline/features/test_visual_embeddings.npz"
+  au_normalization: "/data/runs/ffpp_c23_cnn_au_cross_attention_group_safe_20260525_011300/features/au_normalization.npz"
+  visual_dim: 2048
+  au_dim: 34
+  model_dim: 128
+  attention_heads: 4
+  dropout: 0.2
+  num_classes: 2
+  use_cnn_logit_residual: true
+
+evaluation:
+  device: cuda
+  amp: true
+  batch_size: 512
+  num_workers: 4
+
+output:
+  run_root: "/data/runs"

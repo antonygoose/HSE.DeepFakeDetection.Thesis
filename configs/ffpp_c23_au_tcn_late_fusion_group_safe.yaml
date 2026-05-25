@@ -1,0 +1,52 @@
+---
+experiment:
+  name: ffpp_c23_au_tcn_late_fusion_group_safe
+  entrypoint: "python train_au_tcn_late_fusion.py"
+  seed: 42
+
+data:
+  dataset: faceforensicspp
+  compression: c23
+  data_root: "/data"
+  manifest_root: "/data/manifests/group_safe"
+  output_prefix: ffpp_c23_group_safe
+  train_manifest: "/data/manifests/group_safe/ffpp_c23_group_safe_train.csv"
+  val_manifest: "/data/manifests/group_safe/ffpp_c23_group_safe_val.csv"
+  test_manifest: "/data/manifests/group_safe/ffpp_c23_group_safe_test.csv"
+  preprocessing_profile: dlib_xception299
+  clip_length: 16
+  num_au_features: 34
+  au_feature_key: au_model_input
+
+model:
+  type: au_tcn_late_fusion
+  input_dim: 34
+  hidden_channels: 128
+  dilations: [1, 2, 4]
+  dropout: 0.2
+  num_classes: 2
+  baseline_cnn_run_dir: "/data/runs/ffpp_c23_xception_visual_group_safe_c6e6c06_20260524_220402"
+
+training:
+  device: cuda
+  amp: true
+  batch_size: 512
+  num_workers: 4
+  epochs: 30
+  optimizer: adamw
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  early_stopping_patience: 5
+  weighted_sampler: false
+
+fusion:
+  alpha_min: 0.0
+  alpha_max: 1.0
+  alpha_step: 0.01
+  epsilon: 0.000001
+
+wandb:
+  name: ffpp_c23_au_tcn_late_fusion_group_safe
+
+output:
+  run_root: "/data/runs"

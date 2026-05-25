@@ -1,0 +1,37 @@
+---
+experiment:
+  name: celebdf_v2_eval_ffpp_visual_baseline
+  entrypoint: "python eval_celebdf_v2_visual.py"
+  seed: 42
+
+data:
+  dataset: celebdf_v2_eval
+  compression: raw
+  data_root: "/data"
+  face_root: "/data/processed/celebdf_v2_eval_faces_xception299"
+  manifest_root: "/data/manifests"
+  output_prefix: celebdf_v2_eval
+  test_manifest: "/data/manifests/celebdf_v2_eval_test.csv"
+  preprocessing_profile: dlib_xception299
+  clip_length: 16
+  image_size: 299
+  normalization:
+    mean: [0.5, 0.5, 0.5]
+    std: [0.5, 0.5, 0.5]
+
+model:
+  type: visual_clip_classifier
+  backbone: xception
+  pretrained: false
+  num_classes: 2
+  dropout: 0.2
+  checkpoint: "/data/runs/ffpp_c23_xception_visual_group_safe_c6e6c06_20260524_220402/best.pt"
+
+evaluation:
+  device: cuda
+  amp: true
+  batch_size: 16
+  num_workers: 4
+
+output:
+  run_root: "/data/runs"
